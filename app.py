@@ -8,6 +8,18 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
+def init_db():
+    conn = get_db()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS tasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            task TEXT
+        )
+    """)
+    conn.close()
+
+init_db()
+
 @app.route('/')
 def index():
     conn = get_db()
@@ -33,7 +45,4 @@ def delete(id):
     return redirect('/')
 
 if __name__ == '__main__':
-    conn = get_db()
-    conn.execute('CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, task TEXT)')
-    conn.close()
     app.run(debug=True)
